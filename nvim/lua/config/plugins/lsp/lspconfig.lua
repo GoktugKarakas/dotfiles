@@ -1,22 +1,27 @@
 return {
 	"neovim/nvim-lspconfig",
-	event = { "BufReadPre", "BufNewFile" },
+	lazy = false,
 	dependencies = {
 		"hrsh7th/cmp-nvim-lsp",
 		{ "antosha417/nvim-lsp-file-operations", config = true },
 		{ "folke/lazydev.nvim", ft = "lua", opts = {} },
 	},
 	config = function()
-		local lspconfig = require("lspconfig")
-		local mason_lspconfig = require("mason-lspconfig")
 		local cmp_nvim_lsp = require("cmp_nvim_lsp")
 		local keymap = vim.keymap
 
+		-- LSP keybindings
 		vim.api.nvim_create_autocmd("LspAttach", {
-			group = vim.api.nvim_create_augroup("UserLspConfig", {}),
+			group = vim.api.nvim_create_augroup("UserLspConfig", {
+				clear = true,
+			}),
 			callback = function(ev)
 				local map = function(mode, lhs, rhs, desc)
-					keymap.set(mode, lhs, rhs, { buffer = ev.buf, silent = true, desc = desc })
+					keymap.set(mode, lhs, rhs, {
+						buffer = ev.buf,
+						silent = true,
+						desc = desc,
+					})
 				end
 
 				map("n", "gR", "<cmd>Telescope lsp_references<CR>", "Show LSP references")
@@ -28,19 +33,21 @@ return {
 				map("n", "<leader>rn", vim.lsp.buf.rename, "Smart rename")
 				map("n", "<leader>D", "<cmd>Telescope diagnostics bufnr=0<CR>", "Show buffer diagnostics")
 				map("n", "<leader>d", vim.diagnostic.open_float, "Show line diagnostics")
+
 				map("n", "[d", function()
 					vim.diagnostic.jump({ count = -1, float = true })
 				end, "Go to previous diagnostic")
+
 				map("n", "]d", function()
 					vim.diagnostic.jump({ count = 1, float = true })
 				end, "Go to next diagnostic")
+
 				map("n", "K", vim.lsp.buf.hover, "Show documentation under cursor")
-				map("n", "<leader>rs", "<cmd>LspRestart<CR>", "Restart LSP")
+				map("n", "<leader>rs", "<cmd>lsp restart<CR>", "Restart LSP")
 			end,
 		})
 
-		local capabilities = cmp_nvim_lsp.default_capabilities()
-
+		-- Diagnostic signs
 		vim.diagnostic.config({
 			signs = {
 				text = {
@@ -52,29 +59,22 @@ return {
 			},
 		})
 
-		mason_lspconfig.setup({
-			handlers = {
-				-- Default handler for all servers
-				function(server_name)
-					lspconfig[server_name].setup({
-						capabilities = capabilities,
-					})
-				end,
+		-- Default configuration for all language servers
+		vim.lsp.config("*", {
+			capabilities = cmp_nvim_lsp.default_capabilities(),
+		})
 
-				-- Specific override for lua_ls
-				["lua_ls"] = function()
-					lspconfig["lua_ls"].setup({
-						capabilities = capabilities,
-						settings = {
-							Lua = {
-								diagnostics = { globals = { "vim" } },
-								completion = {
-									callSnippet = "Replace",
-								},
-							},
-						},
-					})
-				end,
+		-- Lua-specific configuration
+		vim.lsp.config("lua_ls", {
+			settings = {
+				Lua = {
+					diagnostics = {
+						globals = { "vim" },
+					},
+					completion = {
+						callSnippet = "Replace",
+					},
+				},
 			},
 		})
 	end,
