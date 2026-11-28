@@ -1,72 +1,73 @@
 return {
-  {
-    "windwp/nvim-ts-autotag",
-    event = { "BufReadPre", "BufNewFile" },
-    opts = {},
-  },
-  {
-    "nvim-treesitter/nvim-treesitter",
-    event = { "BufReadPre", "BufNewFile" },
-    build = ":TSUpdate",
-    config = function()
-      local ts = require("nvim-treesitter")
+	{
+		"windwp/nvim-ts-autotag",
+		event = { "BufReadPre", "BufNewFile" },
+		opts = {},
+	},
+	{
+		"nvim-treesitter/nvim-treesitter",
+		branch = "main",
+		lazy = false,
+		build = ":TSUpdate",
 
-      -- 1. Parser Installation Setup
-      ts.setup({
-        ensure_installed = {
-          -- Core Neovim / Config
-          "lua",
-          "vim",
-          "vimdoc",
-          "query",
+		config = function()
+			local ts = require("nvim-treesitter")
 
-          -- Systems & Compiled Languages
-          "c",
-          "cpp",
-          "c_sharp",
-          "java",
+			ts.setup({})
 
-          -- Web Development (Full-Stack & Frontend)
-          "javascript",
-          "typescript",
-          "tsx", -- Replaced "jsx" with canonical "tsx"
-          "html",
-          "css",
+			-- Core Neovim and configuration
+			ts.install({
+				"lua",
+				"vim",
+				"vimdoc",
+				"query",
 
-          -- Scripting, Data & Databases
-          "python",
-          "sql",
-          "bash",
+				-- Systems and compiled languages
+				"c",
+				"cpp",
+				"c_sharp",
+				"java",
 
-          -- Markup, Documentation & Configs
-          "markdown",
-          "markdown_inline",
-          "json",
-          "yaml",
-          "cmake",
-          "gitignore",
-          "dockerfile",
-        },
-      })
+				-- Web development
+				"javascript",
+				"typescript",
+				"tsx",
+				"html",
+				"css",
 
-      -- 2. Native Highlighting & Indentation
-      vim.api.nvim_create_autocmd("FileType", {
-        callback = function(args)
-          -- Start syntax highlighting if a parser is available
-          pcall(vim.treesitter.start, args.buf)
-          -- Enable native treesitter indentation
-          vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-        end,
-      })
+				-- Scripting and databases
+				"python",
+				"sql",
+				"bash",
 
-      -- 3. Incremental Selection Keymaps
-      vim.keymap.set({ "n", "x" }, "<C-space>", function()
-        require("nvim-treesitter.incremental_selection").init_selection()
-      end, { desc = "Init/Increment Tree-sitter Selection" })
+				-- Documentation and configuration
+				"markdown",
+				"markdown_inline",
+				"json",
+				"yaml",
+				"cmake",
+				"gitignore",
+				"dockerfile",
+			})
 
-      vim.keymap.set("x", "<bs>", function()
-        require("nvim-treesitter.incremental_selection").node_decremental()
-      end, { desc = "Decrement Tree-sitter Selection" })
-    end,
-  },
+			-- Native Treesitter highlighting and indentation
+			vim.api.nvim_create_autocmd("FileType", {
+				group = vim.api.nvim_create_augroup("UserTreesitter", { clear = true }),
+
+				callback = function(args)
+					local ok = pcall(vim.treesitter.start, args.buf)
+
+					if not ok then
+						return
+					end
+
+					local lang = vim.treesitter.language.get_lang(vim.bo[args.buf].filetype)
+
+					if lang and vim.treesitter.query.get(lang, "indents") then
+						vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+					end
+				end,
+			})
+		end,
+	},
 }
