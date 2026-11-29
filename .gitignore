@@ -19,3 +19,10 @@ secrets.json
 *.swo
 *.tmp
 .cache/
+
+.ssh/
+.gnupg/
+.aws/
+.git-credentials
+.netrc
+.npmrc
