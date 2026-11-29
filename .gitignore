@@ -1,0 +1,21 @@
+# Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa
+id_ed25519
+credentials.json
+secrets.json
+
+# Machine-specific configuration
+*.local.lua
+*.local.conf
+
+# Temporary files
+*.log
+*.swp
+*.swo
+*.tmp
+.cache/
