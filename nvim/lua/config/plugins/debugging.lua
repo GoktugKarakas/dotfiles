@@ -69,21 +69,22 @@ return {
 
 		keymap.set("n", "<F12>", dap.step_out, { desc = "Debug: Step Out" })
 
-		keymap.set("n", "<leader>db", dap.toggle_breakpoint, { desc = "Debug: Toggle Breakpoint" })
+		-- Debugging keybindings
+		keymap.set("n", "<leader>bb", dap.toggle_breakpoint, { desc = "Debug: Toggle Breakpoint" })
 
-		keymap.set("n", "<leader>dB", function()
+		keymap.set("n", "<leader>bB", function()
 			dap.set_breakpoint(vim.fn.input("Condition: "))
 		end, { desc = "Debug: Conditional Breakpoint" })
 
-		keymap.set("n", "<leader>dc", dap.continue, { desc = "Debug: Continue" })
+		keymap.set("n", "<leader>bc", dap.continue, { desc = "Debug: Continue" })
 
-		keymap.set("n", "<leader>dr", dap.restart, { desc = "Debug: Restart" })
+		keymap.set("n", "<leader>br", dap.restart, { desc = "Debug: Restart" })
 
-		keymap.set("n", "<leader>dt", dap.terminate, { desc = "Debug: Terminate" })
+		keymap.set("n", "<leader>bt", dap.terminate, { desc = "Debug: Terminate" })
 
-		keymap.set("n", "<leader>du", dapui.toggle, { desc = "Debug: Toggle UI" })
+		keymap.set("n", "<leader>bu", dapui.toggle, { desc = "Debug: Toggle UI" })
 
-		keymap.set("n", "<leader>de", dapui.eval, { desc = "Debug: Evaluate Expression" })
+		keymap.set("n", "<leader>be", dapui.eval, { desc = "Debug: Evaluate Expression" })
 
 		-- Breakpoint indicators
 		vim.fn.sign_define("DapBreakpoint", {
