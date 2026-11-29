@@ -55,6 +55,9 @@ return {
 				"htmlhint",
 				"stylelint",
 				"luacheck",
+
+				--Debug Adapters
+				"codelldb",
 			},
 		})
 	end,
