@@ -18,6 +18,7 @@ return {
 			{ "<leader>c", group = "Code" },
 			{ "<leader>r", group = "Refactoring" },
 			{ "<leader>m", group = "Formatting" },
+			{ "<leader>l", group = "Lint / LazyGit" },
 		},
 	},
 }

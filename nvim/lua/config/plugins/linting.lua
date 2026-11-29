@@ -4,6 +4,21 @@ return {
 	config = function()
 		local lint = require("lint")
 
+		lint.linters.luacheck.args = {
+			"--formatter",
+			"plain",
+			"--codes",
+			"--ranges",
+			function()
+				local root = vim.fs.root(0, ".luacheckrc")
+				if root then
+					return "--config=" .. root .. "/.luacheckrc"
+				end
+				return "--no-config"
+			end,
+			"--",
+		}
+
 		lint.linters_by_ft = {
 			-- JavaScript / TypeScript
 			javascript = { "eslint_d" },
@@ -36,15 +51,6 @@ return {
 				return
 			end
 
-			if vim.bo.filetype == "lua" then
-				local root = vim.fs.root(0, ".luacheckrc")
-
-				if root then
-					lint.try_lint(nil, { cwd = root })
-					return
-				end
-			end
-
 			lint.try_lint()
 		end
 
@@ -61,7 +67,7 @@ return {
 			callback = run_lint,
 		})
 
-		vim.keymap.set("n", "<leader>l", function()
+		vim.keymap.set("n", "<leader>ll", function()
 			lint.try_lint()
 		end, { desc = "Trigger linting for current file" })
 	end,
