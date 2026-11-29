@@ -50,5 +50,25 @@ return {
 			"<cmd>BufferLinePickClose<CR>",
 			desc = "Pick buffer to close",
 		},
+		{
+			"<leader>bd",
+			"<cmd>bdelete<CR>",
+			desc = "Close current buffer",
+		},
+		{
+			"<leader>bo",
+			"<cmd>BufferLineCloseOthers<CR>",
+			desc = "Close other buffers",
+		},
+		{
+			"<leader>bh",
+			"<cmd>BufferLineCloseLeft<CR>",
+			desc = "Close buffers to the left",
+		},
+		{
+			"<leader>bl",
+			"<cmd>BufferLineCloseRight<CR>",
+			desc = "Close buffers to the right",
+		},
 	},
 }
