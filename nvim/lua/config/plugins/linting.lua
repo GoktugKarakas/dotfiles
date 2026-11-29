@@ -27,6 +27,27 @@ return {
 			lua = { "luacheck" },
 		}
 
+		local function run_lint()
+			if vim.bo.buftype ~= "" then
+				return
+			end
+
+			if vim.api.nvim_buf_get_name(0) == "" then
+				return
+			end
+
+			if vim.bo.filetype == "lua" then
+				local root = vim.fs.root(0, ".luacheckrc")
+
+				if root then
+					lint.try_lint(nil, { cwd = root })
+					return
+				end
+			end
+
+			lint.try_lint()
+		end
+
 		local lint_augroup = vim.api.nvim_create_augroup("lint", {
 			clear = true,
 		})
@@ -37,9 +58,7 @@ return {
 			"InsertLeave",
 		}, {
 			group = lint_augroup,
-			callback = function()
-				lint.try_lint()
-			end,
+			callback = run_lint,
 		})
 
 		vim.keymap.set("n", "<leader>l", function()
