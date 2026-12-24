@@ -34,8 +34,6 @@ return {
         end,
       },
       mapping = cmp.mapping.preset.insert({
-        ["<C-k>"] = cmp.mapping.select_prev_item(), -- previous suggestion
-        ["<C-j>"] = cmp.mapping.select_next_item(), -- next suggestion
         ["<M-k>"] = cmp.mapping.scroll_docs(-4),
         ["<M-j>"] = cmp.mapping.scroll_docs(4),
         ["<M-l>"] = cmp.mapping(function(fallback)

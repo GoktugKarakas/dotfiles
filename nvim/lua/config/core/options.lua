@@ -21,6 +21,7 @@ opt.smartcase = true
 
 opt.termguicolors = true
 opt.background = "dark"
+opt.winborder = "rounded"
 opt.signcolumn = "yes"
 
 -- Backspace

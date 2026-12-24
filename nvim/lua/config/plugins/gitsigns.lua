@@ -21,11 +21,11 @@ return {
 			map("n", "<leader>hs", gs.stage_hunk, "Toggle hunk staging")
 			map("n", "<leader>hr", gs.reset_hunk, "Reset hunk")
 
-			map("v", "<leader>hs", function()
+			map("x", "<leader>hs", function()
 				gs.stage_hunk({ vim.fn.line("."), vim.fn.line("v") })
 			end, "Toggle hunk staging")
 
-			map("v", "<leader>hr", function()
+			map("x", "<leader>hr", function()
 				gs.reset_hunk({ vim.fn.line("."), vim.fn.line("v") })
 			end, "Reset hunk")
 
@@ -40,11 +40,11 @@ return {
 
 			map("n", "<leader>hB", gs.toggle_current_line_blame, "Toggle line blame")
 
-			map("n", "<leader>hd", gs.diffthis, "Diff this")
+			map("n", "<leader>hd", gs.diffthis, "Diff against index")
 
 			map("n", "<leader>hD", function()
 				gs.diffthis("~")
-			end, "Diff this ~")
+			end, "Diff against previous commit")
 
 			-- Text object
 			map({ "o", "x" }, "ih", ":<C-U>Gitsigns select_hunk<CR>", "Gitsigns select hunk")
