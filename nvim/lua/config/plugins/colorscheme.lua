@@ -32,7 +32,7 @@ return {
     color_overrides = {
       mocha = {
         -- Darken the base canvas slightly if you prefer higher contrast
-       base = "#181825", 
+       base = "#181825",
        mantle = "#11111b",
        crust = "#0c0c12",
       },
