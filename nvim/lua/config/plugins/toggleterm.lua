@@ -4,7 +4,7 @@ return {
 
 	opts = {
 		size = 12,
-		open_mapping = [[<C-`>]],
+		open_mapping = [[<M-t>]],
 		direction = "horizontal",
 		start_in_insert = true,
 		persist_size = true,

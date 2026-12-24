@@ -13,6 +13,7 @@ My personal development environment configuration for Linux and WSL2, built arou
 ## Features
 
 - Native LSP integration and autocompletion
+- GitHub Copilot inline suggestions (Neovim 0.12+)
 - Treesitter syntax highlighting
 - Language-specific formatting and linting
 - Interactive C/C++ debugging with DAP and CodeLLDB
@@ -64,6 +65,33 @@ Launch Neovim and allow lazy.nvim to install the required plugins.
 - Tree-sitter CLI
 
 Language servers, formatters, linters and debug adapters are primarily managed through Mason.
+
+## Completion
+
+Mason installs the Copilot language server along with the other LSP servers.
+After installation, reopen Neovim in a source file in a Git repository and run
+`:LspCopilotSignIn` to authenticate with GitHub. Use `:LspCopilotSignOut` to sign
+out. Check `:checkhealth vim.lsp` if Copilot or a regular language server does
+not attach.
+
+Copilot uses native inline completion; nvim-cmp remains responsible for regular
+completion and snippets. Copilot is a cloud service and may send code context to
+GitHub; do not use it with code or files you are not allowed to share.
+
+| Insert-mode key | Action |
+| --- | --- |
+| Ctrl+Space | Open regular completion |
+| Ctrl+j / Ctrl+k | Navigate the menu |
+| Ctrl+e | Close the menu |
+| Enter | Accept an explicitly selected item, otherwise insert a newline |
+| Alt+j / Alt+k | Scroll completion documentation |
+| Alt+h / Alt+l | Jump backward / expand or jump forward in a snippet |
+| Alt+a | Accept an inline Copilot suggestion when the menu is closed |
+| Tab | Normal indentation |
+
+Use Alt+t (or Space+t+t in normal mode) to toggle the terminal instead of
+Ctrl+backtick, which can be indistinguishable from Ctrl+Space in some terminals.
+Verify these mappings in both a regular terminal and tmux.
 
 ## Status
 
