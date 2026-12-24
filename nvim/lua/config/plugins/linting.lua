@@ -16,7 +16,7 @@ return {
 				end
 				return "--no-config"
 			end,
-			"--",
+			"-",
 		}
 
 		lint.linters_by_ft = {
