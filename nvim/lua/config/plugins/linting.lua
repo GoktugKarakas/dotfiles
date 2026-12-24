@@ -35,8 +35,8 @@ return {
 			python = { "pylint" },
 
 			-- C / C++
-			c = { "clangtidy" },
-			cpp = { "clangtidy" },
+			-- c = { "clangtidy" },
+			-- cpp = { "clangtidy" },
 
 			-- Lua
 			lua = { "luacheck" },
