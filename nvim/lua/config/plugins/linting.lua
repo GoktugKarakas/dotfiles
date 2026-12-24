@@ -35,8 +35,8 @@ return {
 			python = { "pylint" },
 
 			-- C / C++
-			c = { "clangtidy" },
-			cpp = { "clangtidy" },
+			-- c = { "clangtidy" },
+			-- cpp = { "clangtidy" },
 
 			-- Lua
 			lua = { "luacheck" },
@@ -67,8 +67,8 @@ return {
 			callback = run_lint,
 		})
 
-		vim.keymap.set("n", "<leader>ll", function()
+		vim.keymap.set("n", "<leader>ci", function()
 			lint.try_lint()
-		end, { desc = "Trigger linting for current file" })
+		end, { desc = "Lint current file" })
 	end,
 }

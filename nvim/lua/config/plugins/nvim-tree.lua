@@ -44,7 +44,7 @@ return {
         ignore = false,
       },
     })
-	
+
 	-- keymaps
 	local keymap = vim.keymap
 

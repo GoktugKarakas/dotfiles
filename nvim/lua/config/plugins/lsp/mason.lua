@@ -36,6 +36,7 @@ return {
 				"prismals",
 				"pyright",
 				"clangd",
+				"copilot",
 			},
 		})
 

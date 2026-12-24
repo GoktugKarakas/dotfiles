@@ -16,7 +16,8 @@ return {
 			show_buffer_icons = true,
 			show_buffer_close_icons = true,
 			show_close_icon = false,
-			always_show_bufferline = true,
+			always_show_bufferline = false,
+			indicator = { style = "underline" },
 
 			offsets = {
 				{
@@ -30,16 +31,6 @@ return {
 	},
 
 	keys = {
-		{
-			"<S-l>",
-			"<cmd>BufferLineCycleNext<CR>",
-			desc = "Next buffer",
-		},
-		{
-			"<S-h>",
-			"<cmd>BufferLineCyclePrev<CR>",
-			desc = "Previous buffer",
-		},
 		{
 			"<leader>bp",
 			"<cmd>BufferLinePick<CR>",

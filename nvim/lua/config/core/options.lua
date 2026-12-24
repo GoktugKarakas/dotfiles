@@ -6,10 +6,10 @@ opt.relativenumber = true
 opt.number = true
 
 --Tabs and Indentation
-opt.expandtab = false     
-opt.tabstop = 4          
-opt.shiftwidth = 4        
-opt.softtabstop = 0        
+opt.expandtab = false
+opt.tabstop = 4
+opt.shiftwidth = 4
+opt.softtabstop = 0
 opt.autoindent = true
 
 opt.wrap = false
@@ -21,6 +21,7 @@ opt.smartcase = true
 
 opt.termguicolors = true
 opt.background = "dark"
+opt.winborder = "rounded"
 opt.signcolumn = "yes"
 
 -- Backspace
