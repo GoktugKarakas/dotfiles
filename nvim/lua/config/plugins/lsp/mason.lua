@@ -23,7 +23,7 @@ return {
 
 		-- Language servers
 		mason_lspconfig.setup({
-			automatic_enable = true,
+			automatic_enable = { exclude = { "copilot" } },
 			ensure_installed = {
 				"ts_ls",
 				"html",
