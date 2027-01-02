@@ -35,4 +35,8 @@ opt.splitright = true
 opt.splitbelow = true
 
 -- Disable ~ lines
-opt.fillchars:append({ eob = " "})
+opt.fillchars:append({ eob = " " })
+
+-- Current Line
+vim.opt.cursorline = true
+vim.opt.cursorlineopt = "number"

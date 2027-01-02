@@ -10,9 +10,21 @@ return {
 		highlights = {
 			-- NormalNC = { bg = "$bg_d", fg = "$fg" },
 			NormalNC = { bg = "NONE", fg = "$fg" },
-			WinSeparator = { fg = "$grey" },
+			WinSeparator = { fg = "#35414D" },
 			FloatBorder = { fg = "$light_grey", bg = "$bg1" },
 			Visual = { bg = "$diff_text" },
+
+			-- Line numbers
+			LineNr = { fg = "#505C69" },
+			CursorLineNr = { fg = "#6B8299", fmt = "bold" },
+
+			-- File explorer
+			NvimTreeIndentMarker = { fg = "#303D49" },
+			NvimTreeWinSeparator = { fg = "#35414D" },
+
+			-- Indentation
+			IblIndent = { fg = "#303840" },
+			IblScope = { fg = "#66516E" },
 
 			-- Variables and parameters
 			Identifier = { fg = "#C1CAD8" },
