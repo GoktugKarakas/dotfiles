@@ -8,6 +8,50 @@ return {
 	},
 
 	opts = {
+		highlights = {
+			background = {
+				fg = "#75818F",
+			},
+
+			buffer_visible = {
+				fg = "#9CA8B7",
+			},
+
+			buffer_selected = {
+				fg = "#C1CAD8",
+				sp = "#6B8299",
+				bold = false,
+				italic = true,
+			},
+
+			indicator_selected = {
+				fg = "#6B8299",
+			},
+
+			separator = {
+				fg = "#35414D",
+			},
+
+			separator_visible = {
+				fg = "#35414D",
+			},
+
+			separator_selected = {
+				fg = "#35414D",
+			},
+
+			close_button = {
+				fg = "#505C69",
+			},
+
+			close_button_visible = {
+				fg = "#6B8299",
+			},
+
+			close_button_selected = {
+				fg = "#8C98A6",
+			},
+		},
 		options = {
 			mode = "buffers",
 			diagnostics = "nvim_lsp",
