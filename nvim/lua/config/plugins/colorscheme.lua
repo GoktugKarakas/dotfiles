@@ -4,10 +4,12 @@ return {
 	priority = 1000,
 	opts = {
 		style = "darker",
-		transparent = false,
+		-- transparent = false, to have normal bg uncomment this and the NormalNC
+		transparent = true,
 		diagnostics = { darker = false },
 		highlights = {
-			NormalNC = { bg = "$bg_d", fg = "$fg" },
+			-- NormalNC = { bg = "$bg_d", fg = "$fg" },
+			NormalNC = { bg = "NONE", fg = "$fg" },
 			WinSeparator = { fg = "$grey" },
 			FloatBorder = { fg = "$light_grey", bg = "$bg1" },
 			Visual = { bg = "$diff_text" },
